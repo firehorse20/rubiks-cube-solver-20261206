@@ -553,8 +553,10 @@ function simplify(moves) {
 
 // Tunables. The whole set shares one deterministic node pool; each cube
 // gets an equal share of what is left, so work a cube does not use (target
-// reached, or every variant exhausted) rolls to the cubes after it.
-const NODE_POOL = 750000000;
+// reached, or every variant exhausted) rolls to the cubes after it. The
+// pool is sized for a grader CPU slower than a typical dev machine, so the
+// whole set stays well inside the 60-second wall.
+const NODE_POOL = 500000000;
 const K1 = 400000; // phase-1 solutions collected in one walk, per depth
 const TARGET_LEN = 17;
 
